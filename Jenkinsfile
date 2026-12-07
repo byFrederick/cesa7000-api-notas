@@ -57,7 +57,9 @@ pipeline {
 
     stage('Build imagen') {
       steps {
-        sh "docker build -t ${IMAGEN}:${VERSION} ."
+        // linux/amd64: la plataforma de los runners de GitHub Actions y de la mayoría de servidores.
+        // Sin esto, en un Mac con Apple Silicon la imagen saldría solo para arm64.
+        sh "docker build --platform linux/amd64 -t ${IMAGEN}:${VERSION} ."
         sh "docker tag ${IMAGEN}:${VERSION} ${IMAGEN}:latest"
       }
     }
