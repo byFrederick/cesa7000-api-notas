@@ -1,0 +1,12 @@
+node_modules
+coverage
+reports
+tests
+.git
+.github
+.scannerwork
+jenkins-local
+Jenkinsfile
+sonar-project.properties
+*.md
+.env
