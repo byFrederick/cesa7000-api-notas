@@ -22,6 +22,11 @@
       "text",
       "lcov"
     ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 80
+      }
+    },
     "reporters": [
       "default",
       [
