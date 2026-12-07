@@ -39,10 +39,37 @@ pipeline {
       }
     }
 
+    stage('Calidad') {
+      steps {
+        withSonarQubeEnv('sonarqube') {
+          sh "${tool 'sonar-scanner'}/bin/sonar-scanner"
+        }
+      }
+    }
+
+    stage('Quality Gate') {
+      steps {
+        timeout(time: 5, unit: 'MINUTES') {
+          waitForQualityGate abortPipeline: true
+        }
+      }
+    }
+
     stage('Build imagen') {
       steps {
         sh "docker build -t ${IMAGEN}:${VERSION} ."
         sh "docker tag ${IMAGEN}:${VERSION} ${IMAGEN}:latest"
+      }
+    }
+
+    stage('Seguridad') {
+      steps {
+        sh """docker run --rm \
+          -v /var/run/docker.sock:/var/run/docker.sock \
+          -v trivy-cache:/root/.cache/ \
+          aquasec/trivy:0.76.2 image \
+          --severity CRITICAL --exit-code 1 --ignore-unfixed \
+          ${IMAGEN}:${VERSION}"""
       }
     }
 
