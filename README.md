@@ -31,14 +31,14 @@ Si los datos no son válidos (falta la nota, lista vacía, una nota fuera de 0 a
 ```
 src/notas.js      funciones de cálculo: media, aprobado y calificación
 src/server.js     servidor HTTP que publica las funciones
-tests/            algunos tests de ejemplo
+tests/            tests unitarios y de integración (Jest)
 ```
 
 La escala de calificaciones es la habitual: Suspenso (menos de 5), Aprobado (de 5 a menos de 6), Bien (de 6 a menos de 7), Notable (de 7 a menos de 9) y Sobresaliente (9 o más).
 
 ## Tests
 
-En `tests/notas.test.js` hay tres tests de ejemplo escritos para Jest. El proyecto no incluye Jest ni su configuración: forma parte del trabajo.
+`npm test` ejecuta Jest con cobertura (umbral del 80 % de líneas) y genera `reports/junit.xml`. `tests/notas.test.js` prueba los cálculos y `tests/server.test.js` las respuestas HTTP (200, 400, 404 y 405).
 
 ## Pipeline CI/CD
 
