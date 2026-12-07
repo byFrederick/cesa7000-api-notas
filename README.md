@@ -39,3 +39,35 @@ La escala de calificaciones es la habitual: Suspenso (menos de 5), Aprobado (de 
 ## Tests
 
 En `tests/notas.test.js` hay tres tests de ejemplo escritos para Jest. El proyecto no incluye Jest ni su configuración: forma parte del trabajo.
+
+## Pipeline CI/CD
+
+Cada cambio entra por una rama y una pull request. `main` está protegida: exige la PR y el check `test` en verde.
+
+| Etapa | Jenkins (`Jenkinsfile`) | GitHub Actions (`.github/workflows/ci.yml`) |
+| --- | --- | --- |
+| Clonar | `checkout scm` | `actions/checkout` |
+| Tests | `npm ci`, `npm test` (Jest, cobertura ≥ 80 %, JUnit) | job `test` |
+| Calidad | SonarQube local + Quality Gate | SonarQube Cloud + Quality Gate |
+| Build imagen | `freddycr42/api-notas:1.0.N` y `latest` | `freddycr42/api-notas:gha-N` (solo fuera de las PR) |
+| Seguridad | Trivy 0.76.2: falla con vulnerabilidades CRITICAL corregibles | Trivy 0.76.2 (acción fijada por SHA) |
+| Publicar | DockerHub, si `PUBLICAR` | DockerHub, en push a `main` o si `publicar` |
+
+## Entorno local de Jenkins y SonarQube
+
+```
+cd jenkins-local
+docker compose up -d --build
+```
+
+Jenkins queda en http://localhost:8080 y SonarQube en http://localhost:9000. En Jenkins hacen falta:
+
+- la tool NodeJS `node24`;
+- la tool `sonar-scanner`;
+- el servidor SonarQube `sonarqube` (`http://sonarqube:9000`);
+- las credenciales `dockerhub-cred` y `sonar-token`.
+
+## Enlaces
+
+- Imagen: https://hub.docker.com/r/freddycr42/api-notas
+- SonarQube Cloud: https://sonarcloud.io/project/overview?id=byFrederick_cesa7000-api-notas
